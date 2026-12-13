@@ -6,6 +6,8 @@
 <meta name="claude:search" content="Прототип сайта с готовыми домами и участками у озера. Крупные буквы открывают фотографию при прокрутке, фон живой и переливается, как вода с бликами, и расходится кругами от нажатия, под водой плавают тени рыб; есть список домов с ценами и интерактивный генплан.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="lake-m.jpg" media="(max-width:700px)"><link rel="preload" as="image" href="lake.jpg" media="(min-width:701px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700;900&family=Onest:wght@400;500;600&display=swap">
 <style>
 :root{--pine:#0a1c2e;--moss:#1b4a6e;--reed:#a9dcf5;--hi:#a9dcf5;--on-reed:#06182a;--sel:#06182a;--birch:#eef2f5;--paper:#eff2f3}
@@ -26,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #loader.done{opacity:0;visibility:hidden}#loader p{margin:0;font-size:15px;letter-spacing:.02em;opacity:.7}
 .ld{width:64px;height:64px;position:relative}.ld i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(169,220,245,.7);animation:ld 2.4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}.ld i+i{animation-delay:.8s}.ld i+i+i{animation-delay:1.6s}
 @keyframes ld{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-section{scroll-margin-top:72px}
+section{scroll-margin-top:60px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -45,14 +47,14 @@ section{scroll-margin-top:72px}
 .seg b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
 <div class="tune" id="tune"><button type="button" id="tune-btn" aria-expanded="false">Цвета сайта</button>
-<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 13 от 14 декабря, 02:05</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
+<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 14 от 14 декабря, 02:16</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
 <div>Настроение</div><div class="seg" data-k="mood"><button type="button" data-v="night">Тёмная вода</button><button type="button" data-v="blue">Синее озеро</button><button type="button" data-v="clear">Голубое</button></div>
 <div>Акцент кнопок</div><div class="seg" data-k="acc"><button type="button" data-v="ice"><b style="background:#a9dcf5"></b>Ледяной голубой</button><button type="button" data-v="white"><b style="background:#fff"></b>Белый</button><button type="button" data-v="deep"><b style="background:#05121c;box-shadow:0 0 0 1px #9fd0ec"></b>Тёмная вода</button><button type="button" data-v="yellow"><b style="background:#e8b04a"></b>Жёлтый</button></div>
 </div></div>
 <canvas id="water" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px);transition:background .4s}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px clamp(16px,4vw,48px);transition:background .4s}
 .top.solid{background:rgba(10,28,46,.94)}
 @media(pointer:fine){.top.solid{background:rgba(10,28,46,.82);backdrop-filter:blur(14px)}.grain{opacity:.09;mix-blend-mode:overlay}}
 .top b{font:700 15px Unbounded,sans-serif}
@@ -61,14 +63,16 @@ section{scroll-margin-top:72px}
 .top::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgba(4,12,20,.55),transparent);pointer-events:none;transition:opacity .4s}.top.solid::before{opacity:0}
 .tel{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;padding:6px 0;border-bottom:1px solid rgba(238,242,245,.35);transition:color .3s,border-color .3s}
 .tel svg{width:15px;height:15px;color:var(--hi)}.tel:hover{color:var(--hi);border-color:var(--hi)}
-.burger{display:none;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:40px;border:1px solid rgba(238,242,245,.3);background:rgba(10,28,46,.35);font-size:15px}
-.burger span{width:16px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .3s}
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;padding:0;border:0;background:none}
+.burger span{position:relative;display:block;width:20px;height:1.5px;background:currentColor;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .25s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.top.open .burger span{background:transparent}.top.open .burger span::before{transform:translateY(6px) rotate(45deg)}.top.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
 @media(max-width:860px){
- .top .brand{display:none}.tel{font-size:15px}.burger{display:inline-flex}
+ .top{padding:4px 16px}.top .brand{display:none}.burger{display:inline-flex;order:-1}.tel{font-size:15px;padding:3px 0}
  .top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px clamp(16px,4vw,48px) 18px;background:rgba(8,20,33,.97);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
  .top nav a{font:300 22px/1 Unbounded,sans-serif;padding:16px 0;border-bottom:1px solid rgba(238,242,245,.1)}
  .top.open nav{opacity:1;visibility:visible;transform:none}.top.open{background:rgba(8,20,33,.97)}.top.open::before{opacity:0}
- .top.open .burger span{transform:scaleY(.2)}
 }
 .dive{position:relative}
 .stage{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;touch-action:manipulation}
@@ -87,7 +91,7 @@ section{scroll-margin-top:72px}
 <header class="top" id="top"><b class="brand">Ваш дом у озера</b>
 <nav id="nav"><a href="#plan">Генплан</a><a href="#houses">Дома</a><a href="#plus">Посёлок</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+79046158378"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>+7 904 615-83-78</a>
-<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span>Меню</button></header>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button></header>
 <section class="dive" id="dive">
   <div class="stage">
     <img class="lake" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
@@ -158,7 +162,7 @@ section{scroll-margin-top:72px}
 @media(max-width:600px){.row{grid-template-columns:auto 1fr}.row span{grid-column:1/-1;grid-row:2}.row em{justify-self:end}}
 </style>
 <section class="houses" id="houses">
-  <img class="on" src="yard.jpg" alt="Дом с террасой и участком"><img src="front.jpg" alt="Фасад дома с крыльцом"><img src="side.jpg" alt="Дом с террасой сбоку"><img src="room.jpg" alt="Кухня-гостиная с мебелью"><img src="living.jpg" alt="Гостиная с панорамными окнами">
+  <img class="on" loading="lazy" decoding="async" src="yard.jpg" alt="Дом с террасой и участком"><img loading="lazy" decoding="async" src="front.jpg" alt="Фасад дома с крыльцом"><img loading="lazy" decoding="async" src="side.jpg" alt="Дом с террасой сбоку"><img loading="lazy" decoding="async" src="room.jpg" alt="Кухня-гостиная с мебелью"><img loading="lazy" decoding="async" src="living.jpg" alt="Гостиная с панорамными окнами">
   <div class="list"><h2>Пять домов<br>ждут хозяев</h2>
     <button class="row on" type="button"><strong>104</strong><span>100 м², 3 спальни, 2 санузла. Кухня и техника в цене.</span><em>14,3 млн ₽</em></button>
     <button class="row" type="button"><strong>121</strong><span>Дом на участке 5,54 сотки</span><em>12 млн ₽</em></button>
@@ -211,7 +215,9 @@ section{scroll-margin-top:72px}
 
 <style>
 .end{padding:clamp(80px,12vw,180px) 20px;text-align:center}
-.end h2{font-size:clamp(30px,10.4vw,170px);font-weight:900;background:url(lake.jpg) center 60%/150% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
+.end h2{font-size:clamp(30px,10.4vw,170px);font-weight:900;background:url(lake-m.jpg) center 60%/150% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
+@media(min-width:701px){.end h2{background-image:url(lake.jpg)}}
+@media(pointer:coarse){.end h2{animation:none!important}}
 @keyframes pan{from{background-position:0 55%}to{background-position:100% 65%}}
 .end p{max-width:34em;margin:28px auto}.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
 .avito{display:inline-block;padding:18px 28px;border-radius:40px;border:1.5px solid rgba(238,242,245,.5);text-decoration:none;font-weight:600;font-size:18px}.avito:hover{border-color:var(--hi);color:var(--hi)}.end .call{display:inline-block;font:700 clamp(20px,3vw,34px) Unbounded,sans-serif;padding:20px 34px}
@@ -246,7 +252,7 @@ section{scroll-margin-top:72px}
   <p>Покажем все дома за один приезд. Позвоните и выберите день.</p>
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
-<p class="ver-foot">Версия 13 от 14 декабря, 02:05</p>
+<p class="ver-foot">Версия 14 от 14 декабря, 02:16</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 90px}</style>
 
 <script>
@@ -278,7 +284,7 @@ vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;gl_FragColor=vec4(c*a,a);}`
       heroOK=true;
     }}
 }
-const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame();lakeOK()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame();lakeOK()};li.src='lake.jpg';
+const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame();lakeOK()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame();lakeOK()};li.src=innerWidth<=700?'lake-m.jpg':'lake.jpg';
 if(!heroOK)hc.style.display='none';
 function layout(){
   W=hc.clientWidth||innerWidth;H=hc.clientHeight||innerHeight;R=Math.min(devicePixelRatio||1,2);
@@ -437,7 +443,7 @@ float fishM(vec2 p,float ph){
  return max(body,tail);}
 void main(){
  vec2 uv=gl_FragCoord.xy/R.y,u0=uv;float ring=0.;
- for(int k=0;k<4;k++){float age=T-P[k].z;if(P[k].w>0.&&age>0.&&age<8.){vec2 d=uv-P[k].xy/R.y;float r=length(d);float fr=age*.075,wd=.045+age*.035;float env=exp(-pow((r-fr)/wd,2.))*exp(-age*.42)/(1.+r*4.)*smoothstep(0.,.35,age);float ph=r*62.-age*7.5;vec2 dir=d/(r+1e-4);float c=cos(ph)*env;uv+=dir*c*.007;ring+=c*dot(dir,vec2(-.55,.83));}}
+ for(int k=0;k<4;k++){float age=T-P[k].z;if(P[k].w>0.&&age>0.&&age<8.){vec2 d=uv-P[k].xy/R.y;float r=length(d);float fr=.025+age*.075,wd=.045+age*.035;float env=exp(-pow((r-fr)/wd,2.))*exp(-age*.42)/(1.+r*4.)*smoothstep(0.,.5,age)*smoothstep(.01,.06+age*.03,r);float ph=r*62.-age*7.5;vec2 dir=d/(r+1e-4);float c=cos(ph)*env;uv+=dir*c*.007;ring+=c*dot(dir,vec2(-.55,.83));}}
  vec2 m=M/R.y;uv.y+=S;
  float t=T*.035;
  vec2 q=vec2(fbm(uv*1.5+vec2(t,-t*.5)),fbm(uv*1.5-vec2(t*.7,t)+3.3));
@@ -488,9 +494,10 @@ const tgt=()=>PAL[root.dataset.mood]||PAL.blue;let pal=tgt().map(c=>[...c]);let 
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=true;tx=e.clientX;ty=e.clientY}},{passive:true});
 let pd=null;addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
 if(!still)addEventListener('pointerup',e=>{if(!pd||Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>12||performance.now()-pd.t>600)return;scare={x:e.clientX/innerHeight,y:(innerHeight-e.clientY)/innerHeight,t:performance.now()/1000};rip.set([e.clientX*K,(innerHeight-e.clientY)*K,performance.now()/1000,1],(ri++%4)*4)});
-let lastW=0;
+let lastW=0;const coarse=matchMedia('(pointer:coarse)').matches,cover=[$('#plan'),$('#houses')];
 function draw(ms){
-  if(!still&&ms-lastW<21){requestAnimationFrame(draw);return}lastW=ms;
+  if(!still&&ms-lastW<(coarse?31:21)){requestAnimationFrame(draw);return}lastW=ms;
+  if(!still&&cover.some(el=>{const b=el.getBoundingClientRect();return b.top<=0&&b.bottom>=innerHeight})){requestAnimationFrame(draw);return}
   if(!still&&heroOK&&lakeReady&&st.p>=.999&&dive.getBoundingClientRect().bottom>=innerHeight&&scrollY<2){requestAnimationFrame(draw);return}
   const t=ms/1000;
   if(!mouse){tx=innerWidth*(.5+.32*Math.sin(t*.11));ty=innerHeight*(.45+.28*Math.sin(t*.15+1))}
