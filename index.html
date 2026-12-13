@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
 <div class="tune" id="tune"><button type="button" id="tune-btn" aria-expanded="false">Цвета сайта</button>
-<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 10 от 14 декабря, 01:42</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
+<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 11 от 14 декабря, 01:47</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
 <div>Настроение</div><div class="seg" data-k="mood"><button type="button" data-v="night">Тёмная вода</button><button type="button" data-v="blue">Синее озеро</button><button type="button" data-v="clear">Голубое</button></div>
 <div>Акцент кнопок</div><div class="seg" data-k="acc"><button type="button" data-v="ice"><b style="background:#a9dcf5"></b>Ледяной голубой</button><button type="button" data-v="white"><b style="background:#fff"></b>Белый</button><button type="button" data-v="deep"><b style="background:#05121c;box-shadow:0 0 0 1px #9fd0ec"></b>Тёмная вода</button><button type="button" data-v="yellow"><b style="background:#e8b04a"></b>Жёлтый</button></div>
 </div></div>
@@ -53,17 +53,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav{display:flex;gap:28px;font-size:15px}.top nav a{text-decoration:none}
 .call{background:var(--reed);color:var(--on-reed);transition:background .4s,color .4s;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:40px;white-space:nowrap}
 @media(max-width:760px){.top nav,.top b{display:none}.top{justify-content:flex-end}}
-.dive{height:250vh;position:relative}
-@media(max-width:700px){.dive{height:165vh}}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dive{position:relative}
+.stage{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;touch-action:manipulation}
 .lake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
 #lakeFull{transition:opacity .4s}
 #herogl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:17vh 20px 7vh;pointer-events:none}
+.intro{transition:opacity .6s;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:17vh 20px 7vh;pointer-events:none}
 .intro h1{font-weight:300;font-size:clamp(28px,6vw,84px)}
 .intro p{margin:0;max-width:34em}
+.touch{display:inline-block;margin-top:14px;opacity:.75;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
 .arrive::before{content:"";position:absolute;inset:-18vh -100vw -9vh;z-index:-1;background:linear-gradient(transparent,rgba(5,18,32,.72) 50%,rgba(5,18,32,.5) 80%,transparent)}
-.arrive{isolation:isolate;position:absolute;left:clamp(16px,6vw,96px);right:16px;bottom:9vh;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.65)}
+.arrive{transition:opacity 1s .2s;isolation:isolate;position:absolute;left:clamp(16px,6vw,96px);right:16px;bottom:9vh;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.65)}
 .arrive h2{font-size:clamp(34px,6.4vw,92px);font-weight:700;color:#fff}
 .arrive p{margin:18px 0 0;max-width:30em;font-size:clamp(17px,1.7vw,22px);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -75,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="stage">
     <img class="lake" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
     <canvas id="herogl" aria-hidden="true"></canvas>
-    <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> озера</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников. Листайте вниз, к воде.</p></div>
+    <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> озера</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников.<br><span class="touch">Коснитесь воды</span></p></div>
     <div class="arrive" id="arrive"><h2>Два озера<br>в пяти минутах</h2><p>Пешком от дома. Вокруг лес и тишина.</p></div>
   </div>
 </section>
@@ -217,7 +218,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p>Покажем все дома за один приезд. Позвоните и выберите день.</p>
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
-<p class="ver-foot">Версия 10 от 14 декабря, 01:42</p>
+<p class="ver-foot">Версия 11 от 14 декабря, 01:47</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 90px}</style>
 
 <script>
@@ -232,24 +233,31 @@ if(hg){
   const mk=(ty,src)=>{const s=hg.createShader(ty);hg.shaderSource(s,src);hg.compileShader(s);return hg.getShaderParameter(s,hg.COMPILE_STATUS)?s:null};
   const hp=hg.getShaderPrecisionFormat(hg.FRAGMENT_SHADER,hg.HIGH_FLOAT).precision>0?'highp':'mediump';
   const vs=mk(hg.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}');
-  const fsh=mk(hg.FRAGMENT_SHADER,`precision ${hp} float;uniform sampler2D TX,LK;uniform vec2 RS;uniform vec4 Z,LU;uniform float FU;
+  const fsh=mk(hg.FRAGMENT_SHADER,`precision ${hp} float;uniform sampler2D TX,LK;uniform vec2 RS;uniform vec4 Z,LU,RV;uniform float HT,PR;
 void main(){vec2 ps=gl_FragCoord.xy;vec2 pt=(ps-Z.xy-vec2(Z.w,0.))/Z.z+Z.xy;vec2 tu=pt/RS;float a=0.;
 if(tu.x>=0.&&tu.y>=0.&&tu.x<=1.&&tu.y<=1.)a=texture2D(TX,tu).a;
-float e=clamp(.9/Z.z,.04,.5);a=smoothstep(.5-e,.5+e,a);a=max(a,FU)*mix(1.,smoothstep(0.,RS.y*.24,ps.y),FU);
-vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;gl_FragColor=vec4(c*a,a);}`);
+float e=clamp(.9/Z.z,.04,.5);a=smoothstep(.5-e,.5+e,a);
+vec2 d=ps-RV.xy;float rr=length(d),an=atan(d.y,d.x),q=RV.w;
+float wob=(sin(an*7.+HT*2.6)*10.+sin(an*12.-HT*1.9)*6.)*PR*(1.-q*.7);
+float ed=RV.z+wob;float rev=RV.z>0.?1.-smoothstep(ed-26.*PR,ed,rr):0.;
+float ring=RV.z>0.?exp(-pow((rr-ed)/(16.*PR),2.))*(1.-q):0.;
+a=max(a,rev)*mix(1.,smoothstep(0.,RS.y*.22,ps.y),q);
+vec2 uv=clamp(ps*LU.xy+LU.zw+d/(rr+1.)*ring*.012,0.,1.);
+vec3 c=texture2D(LK,uv).rgb*a+vec3(.75,.9,1.)*ring*.45;
+gl_FragColor=vec4(c,max(a,ring*.45));}`);
   if(vs&&fsh){const pr=hg.createProgram();hg.attachShader(pr,vs);hg.attachShader(pr,fsh);hg.linkProgram(pr);
     if(hg.getProgramParameter(pr,hg.LINK_STATUS)){
       hg.useProgram(pr);hg.bindBuffer(hg.ARRAY_BUFFER,hg.createBuffer());hg.bufferData(hg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),hg.STATIC_DRAW);
       hg.enableVertexAttribArray(0);hg.vertexAttribPointer(0,2,hg.FLOAT,false,0,0);
-      ['TX','LK','RS','Z','LU','FU'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
+      ['TX','LK','RS','Z','LU','RV','HT','PR'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
       const nt=u=>{const x=hg.createTexture();hg.activeTexture(hg.TEXTURE0+u);hg.bindTexture(hg.TEXTURE_2D,x);
         [[hg.TEXTURE_MIN_FILTER,hg.LINEAR],[hg.TEXTURE_MAG_FILTER,hg.LINEAR],[hg.TEXTURE_WRAP_S,hg.CLAMP_TO_EDGE],[hg.TEXTURE_WRAP_T,hg.CLAMP_TO_EDGE]].forEach(([a,b])=>hg.texParameteri(hg.TEXTURE_2D,a,b));return x};
       TT=nt(0);LT=nt(1);hg.uniform1i(HU.TX,0);hg.uniform1i(HU.LK,1);hg.pixelStorei(hg.UNPACK_FLIP_Y_WEBGL,true);
       heroOK=true;
     }}
 }
-const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame()};li.src='lake.jpg';
-if(!heroOK)hc.style.display='none';
+const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none';lakeEl.style.opacity=1}frame()};li.onerror=()=>{heroOK=false;hc.style.display='none';lakeEl.style.opacity=1;frame()};li.src='lake.jpg';
+if(!heroOK){hc.style.display='none';lakeEl.style.opacity=1}
 function layout(){
   W=hc.clientWidth||innerWidth;H=hc.clientHeight||innerHeight;R=Math.min(devicePixelRatio||1,2);
   tctx.font='900 100px Unbounded, sans-serif';const fs=100*W*.92/tctx.measureText('ОЗЕРА').width;
@@ -262,27 +270,36 @@ function layout(){
   frame();
 }
 const clamp01=x=>Math.min(1,Math.max(0,x));
+let rv=null;// начало волны: {x,y,t0}
+function reveal(x,y){
+  if(rv)return;rv={x,y,t0:performance.now()/1000};
+  $('#intro').style.opacity=0;setTimeout(()=>$('#arrive').style.opacity=1,900);
+  if(!heroOK||!lakeReady)lakeEl.style.opacity=1;
+}
 function drawHero(sec){
   if(!heroOK||!lakeReady)return;
   const ph=(sec/24)%2,u=ph<1?ph:2-ph,e=u*u*(3-2*u),sc=1.02+.12*e;
   const ia=li.naturalWidth/li.naturalHeight,sa=W/H,fx=Math.min(1,sa/ia),fy=Math.min(1,ia/sa);
-  hg.uniform2f(HU.RS,hc.width,hc.height);hg.uniform1f(HU.FU,clamp01((st.p-.58)/.16));
-  hg.uniform4f(HU.Z,ox*R,(H-oy)*R,st.s,st.tx*R);
+  let rad=0,q=0;
+  if(rv){const k=clamp01((sec-rv.t0)/2.3);q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;rad=q*Math.hypot(W,H)*1.15}
+  hg.uniform2f(HU.RS,hc.width,hc.height);hg.uniform1f(HU.HT,sec);hg.uniform1f(HU.PR,R);
+  hg.uniform4f(HU.Z,ox*R,(H-oy)*R,1,0);
+  hg.uniform4f(HU.RV,rv?rv.x*R:0,rv?(H-rv.y)*R:0,rad*R,q);
   hg.uniform4f(HU.LU,fx/(sc*hc.width),fy/(sc*hc.height),.5-.5*fx/sc,.5-.5*fy/sc);
   hg.clearColor(0,0,0,0);hg.clear(hg.COLOR_BUFFER_BIT);hg.drawArrays(hg.TRIANGLES,0,3);
 }
+st={p:0};
 function frame(){
-  const r=dive.getBoundingClientRect(),p=clamp01(-r.top/(r.height-innerHeight));
-  const z=Math.min(1,p/.72);st={p,s:Math.pow(70,z*z),tx:(W/2-ox)*z};
-  lakeEl.style.opacity=heroOK&&lakeReady?0:(heroOK?0:1);
-  $('#intro').style.opacity=1-Math.min(1,p/.12);
-  $('#arrive').style.opacity=clamp01((p-.72)/.14);
+  const r=dive.getBoundingClientRect();
+  st.p=rv&&performance.now()/1000-rv.t0>2.3?1:0;
   $('#top').classList.toggle('solid',r.bottom<80);
   if(!still)all('.ghost').forEach(g=>{const c=g.parentNode.getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)g.style.transform=`translateX(${(c.top-innerHeight*.4)*g.dataset.speed-160}px)`});
-  if(still)drawHero(0);
+  if(still)drawHero(rv?rv.t0+5:0);
 }
 let tick=false;
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+addEventListener('scroll',()=>{if(scrollY>8)reveal(W/2,H*.62);if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+$('.stage').addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'||e.button===0){const b=hc.getBoundingClientRect();reveal(e.clientX-b.left,e.clientY-b.top);if(still)frame()}});
+setTimeout(()=>{reveal(W/2,H*.62);if(still)frame()},2600);
 addEventListener('resize',layout);
 if(!still)(function hloop(ms){const r=dive.getBoundingClientRect();if(r.bottom>0)drawHero(ms/1000);requestAnimationFrame(hloop)})(performance.now());
 layout();document.fonts.load('900 100px Unbounded','ОЗЕРА').then(layout,()=>{});document.fonts.ready.then(layout);
@@ -404,7 +421,7 @@ void main(){
  col+=CC*c*smoothstep(.3,.7,f);
  float l=exp(-length(uv-m)*2.4);
  col+=vec3(.14,.26,.38)*l*.5+vec3(.9,.72,.35)*pow(l,8.)*.06+vec3(.6,.8,.95)*c*l*.12;
- col+=vec3(.65,.85,1.)*ring*.08;
+ col+=vec3(.65,.85,1.)*ring*.16;
  gl_FragColor=vec4(col,1.);}`;
 const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
 const v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'),f=sh(gl.FRAGMENT_SHADER,fs);
@@ -438,11 +455,12 @@ const PAL={
   clear:[[.05,.15,.25],[.09,.25,.38],[.15,.38,.54],[.13,.43,.53],[.06,.075,.085]]};
 const tgt=()=>PAL[root.dataset.mood]||PAL.blue;let pal=tgt().map(c=>[...c]);let mx=innerWidth*.6,my=innerHeight*.4,tx=mx,ty=my,mouse=false;const rip=new Float32Array(16);let ri=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=true;tx=e.clientX;ty=e.clientY}},{passive:true});
-if(!still)addEventListener('click',e=>{scare={x:e.clientX/innerHeight,y:(innerHeight-e.clientY)/innerHeight,t:performance.now()/1000};rip.set([e.clientX*K,(innerHeight-e.clientY)*K,performance.now()/1000,1],(ri++%4)*4)});
+let pd=null;addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
+if(!still)addEventListener('pointerup',e=>{if(!pd||Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>12||performance.now()-pd.t>600)return;scare={x:e.clientX/innerHeight,y:(innerHeight-e.clientY)/innerHeight,t:performance.now()/1000};rip.set([e.clientX*K,(innerHeight-e.clientY)*K,performance.now()/1000,1],(ri++%4)*4)});
 let lastW=0;
 function draw(ms){
   if(!still&&ms-lastW<21){requestAnimationFrame(draw);return}lastW=ms;
-  if(!still&&heroOK&&lakeReady&&st.p>.76&&dive.getBoundingClientRect().bottom>=innerHeight){requestAnimationFrame(draw);return}
+  if(!still&&heroOK&&lakeReady&&st.p>=1&&dive.getBoundingClientRect().bottom>=innerHeight&&scrollY<2){requestAnimationFrame(draw);return}
   const t=ms/1000;
   if(!mouse){tx=innerWidth*(.5+.32*Math.sin(t*.11));ty=innerHeight*(.45+.28*Math.sin(t*.15+1))}
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
