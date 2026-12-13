@@ -22,10 +22,16 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--hi)
 button{font:inherit;color:inherit;cursor:pointer}
 #water{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#loader{position:fixed;inset:0;z-index:200;background:#060c12;color:#eef2f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}#loader p{margin:0;font-size:15px;letter-spacing:.02em;opacity:.7}
+.ld{width:64px;height:64px;position:relative}.ld i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(169,220,245,.7);animation:ld 2.4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}.ld i+i{animation-delay:.8s}.ld i+i+i{animation-delay:1.6s}
+@keyframes ld{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+section{scroll-margin-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-label="Загрузка"><div class="ld"><i></i><i></i><i></i></div><p>Ваш дом у озера</p></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ol" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out"/></filter></svg>
 <style>
 .tune{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:50;font-size:14px}
@@ -39,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
 <div class="tune" id="tune"><button type="button" id="tune-btn" aria-expanded="false">Цвета сайта</button>
-<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 12 от 14 декабря, 01:53</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
+<div class="tune-p"><h4>Подберите цвета</h4><small class="ver">Версия 13 от 14 декабря, 02:05</small><small>Панель есть только в прототипе. Выберите вариант и напишите мне.</small>
 <div>Настроение</div><div class="seg" data-k="mood"><button type="button" data-v="night">Тёмная вода</button><button type="button" data-v="blue">Синее озеро</button><button type="button" data-v="clear">Голубое</button></div>
 <div>Акцент кнопок</div><div class="seg" data-k="acc"><button type="button" data-v="ice"><b style="background:#a9dcf5"></b>Ледяной голубой</button><button type="button" data-v="white"><b style="background:#fff"></b>Белый</button><button type="button" data-v="deep"><b style="background:#05121c;box-shadow:0 0 0 1px #9fd0ec"></b>Тёмная вода</button><button type="button" data-v="yellow"><b style="background:#e8b04a"></b>Жёлтый</button></div>
 </div></div>
@@ -52,7 +58,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top b{font:700 15px Unbounded,sans-serif}
 .top nav{display:flex;gap:28px;font-size:15px}.top nav a{text-decoration:none}
 .call{background:var(--reed);color:var(--on-reed);transition:background .4s,color .4s;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:40px;white-space:nowrap}
-@media(max-width:760px){.top nav,.top b{display:none}.top{justify-content:flex-end}}
+.top::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgba(4,12,20,.55),transparent);pointer-events:none;transition:opacity .4s}.top.solid::before{opacity:0}
+.tel{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;padding:6px 0;border-bottom:1px solid rgba(238,242,245,.35);transition:color .3s,border-color .3s}
+.tel svg{width:15px;height:15px;color:var(--hi)}.tel:hover{color:var(--hi);border-color:var(--hi)}
+.burger{display:none;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:40px;border:1px solid rgba(238,242,245,.3);background:rgba(10,28,46,.35);font-size:15px}
+.burger span{width:16px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .3s}
+@media(max-width:860px){
+ .top .brand{display:none}.tel{font-size:15px}.burger{display:inline-flex}
+ .top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px clamp(16px,4vw,48px) 18px;background:rgba(8,20,33,.97);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+ .top nav a{font:300 22px/1 Unbounded,sans-serif;padding:16px 0;border-bottom:1px solid rgba(238,242,245,.1)}
+ .top.open nav{opacity:1;visibility:visible;transform:none}.top.open{background:rgba(8,20,33,.97)}.top.open::before{opacity:0}
+ .top.open .burger span{transform:scaleY(.2)}
+}
 .dive{position:relative}
 .stage{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;touch-action:manipulation}
 .lake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
@@ -67,9 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arrive p{margin:18px 0 0;max-width:30em;font-size:clamp(17px,1.7vw,22px);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<header class="top" id="top"><b>Ваш дом у озера</b>
-<nav><a href="#plan">Генплан</a><a href="#houses">Дома</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
-<a class="call" href="tel:+79046158378">+7 904 615-83-78</a></header>
+<header class="top" id="top"><b class="brand">Ваш дом у озера</b>
+<nav id="nav"><a href="#plan">Генплан</a><a href="#houses">Дома</a><a href="#plus">Посёлок</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+<a class="tel" href="tel:+79046158378"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>+7 904 615-83-78</a>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span>Меню</button></header>
 <section class="dive" id="dive">
   <div class="stage">
     <img class="lake" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
@@ -79,37 +97,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<style>
-.flow{position:relative;padding:clamp(64px,10vw,150px) clamp(16px,6vw,96px);}
-@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-.ghost{display:block;width:max-content;font:900 clamp(70px,15vw,230px)/1 Unbounded,sans-serif;white-space:nowrap;color:var(--birch);opacity:.5;filter:url(#ol);will-change:transform;user-select:none}
-.ghost.fill{opacity:.07;filter:none}
-.ghosts{margin:0 calc(-1 * clamp(16px,6vw,96px));overflow:hidden}
-.fg{margin-top:72px}.fg+.fg{margin-top:64px}
-.gt{font:300 clamp(26px,3vw,40px)/1.1 Unbounded,sans-serif;padding-bottom:18px;border-bottom:1px solid rgba(238,242,245,.22)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 44px;margin-top:28px}
-.facts h3{font-size:24px;font-weight:700;color:var(--hi);margin-bottom:10px}.facts p{margin:0}
-</style>
-<section class="flow">
-  <div class="ghosts" aria-hidden="true"><div class="ghost" data-speed="-0.35">сосны и вода</div><div class="ghost fill" data-speed="0.3">тишина у дома</div></div>
-  <div class="fg"><h3 class="gt">Дом</h3><div class="facts">
-    <div><h3>Заезжай и живи</h3><p>Дома построены в 2026 году. Фасад, терраса и отделка готовы.</p></div>
-    <div><h3>Дом для жизни круглый год</h3><p>Отопление, центральный водопровод и септик. Здесь можно жить и зимой.</p></div>
-    <div><h3>Электричество 15&nbsp;кВт</h3><p>На каждый дом заключён договор с Ленэнерго на 15&nbsp;кВт.</p></div>
-    <div><h3>Газ в посёлке</h3><p>Газ проходит по границе каждого участка, его можно завести в дом.</p></div>
-    <div><h3>Участок с забором</h3><p>Каждый дом уже огорожен забором.</p></div>
-  </div></div>
-  <div class="fg"><h3 class="gt">Посёлок</h3><div class="facts">
-    <div><h3>Асфальт до посёлка</h3><p>Асфальтированная дорога идёт до самого посёлка.</p></div>
-    <div><h3>Охрана и КПП</h3><p>Въезд через КПП, посёлок под охраной.</p></div>
-    <div><h3>Единый стиль заборов</h3><p>Все заборы в посёлке одного цвета. Никакой пестроты, улицы выглядят аккуратно.</p></div>
-    <div><h3>Всё рядом</h3><p>Рядом Рощино и Зеленогорск, до Финского залива 15 минут на машине.</p></div>
-    <div><h3>Курортное место</h3><p>Уткино стоит в Семиозерье, озёрном крае Карельского перешейка. Рядом Голубые Озёра, Поляны и курорт «Аврора-клуб». Озёра здесь любят рыбаки.</p></div>
-  </div></div>
-</section>
 
 <style>
-.plan{position:relative;margin:clamp(24px,4vw,64px) clamp(8px,2.2vw,32px) 0;border-radius:clamp(24px,4vw,48px);overflow:hidden;background:var(--paper);color:var(--pine);box-shadow:0 40px 120px rgba(0,0,0,.35)}
+.plan{position:relative;margin:clamp(16px,3vw,40px) clamp(8px,2.2vw,32px) 0;border-radius:clamp(24px,4vw,48px);overflow:hidden;background:var(--paper);color:var(--pine);box-shadow:0 40px 120px rgba(0,0,0,.35)}
 .mapbox{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
@@ -180,6 +170,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
+.flow{position:relative;padding:clamp(64px,10vw,150px) clamp(16px,6vw,96px);}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.ghost{display:block;width:max-content;font:900 clamp(34px,6.4vw,98px)/1.08 Unbounded,sans-serif;white-space:nowrap;color:var(--birch);opacity:.5;filter:url(#ol);will-change:transform;user-select:none}
+.ghost.fill{opacity:.2;filter:none}
+.ghosts{margin:0 calc(-1 * clamp(16px,6vw,96px));overflow:hidden}
+.fg{margin-top:56px}.fg+.fg{margin-top:52px}
+.gt{font:300 clamp(26px,3vw,40px)/1.1 Unbounded,sans-serif;padding-bottom:18px;border-bottom:1px solid rgba(238,242,245,.22)}
+.gh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid rgba(238,242,245,.22);padding-bottom:16px}
+.gh .gt{border:0;padding:0}
+.arr{display:flex;gap:8px}.arr button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(238,242,245,.3);background:none;font-size:18px}.arr button:disabled{opacity:.3}.arr.hide{display:none}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;margin-top:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.cards::-webkit-scrollbar{display:none}
+.card{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;min-height:200px;padding:22px 20px;border-radius:22px;border:1px solid rgba(238,242,245,.14);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+.card b{font:300 clamp(25px,2.5vw,36px)/1.05 Unbounded,sans-serif;color:var(--hi);margin-bottom:auto;padding-bottom:26px}
+.card h4{margin:0 0 4px;font-size:17px;font-weight:600}.card p{margin:0;font-size:15px;line-height:1.45;opacity:.78}
+@media(max-width:700px){.cards{grid-auto-columns:74%;margin-right:calc(-1 * clamp(16px,6vw,96px))}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 44px;margin-top:28px}
+.facts h3{font-size:24px;font-weight:700;color:var(--hi);margin-bottom:10px}.facts p{margin:0}
+</style>
+<section class="flow" id="plus">
+  <div class="ghosts" aria-hidden="true"><div class="ghost" data-speed="-0.14">сосны и вода</div><div class="ghost fill" data-speed="0.12">тишина у дома</div></div>
+  <div class="fg"><div class="gh"><h3 class="gt">Дом</h3><div class="arr"><button type="button" class="pv" aria-label="Назад">←</button><button type="button" class="nx" aria-label="Дальше">→</button></div></div>
+  <div class="cards" tabindex="0" aria-label="Плюсы дома">
+    <article class="card"><b>2026</b><h4>Заезжай и живи</h4><p>Дом построен, отделка готова.</p></article>
+    <article class="card"><b>Круглый год</b><h4>Тёплый дом</h4><p>Отопление, водопровод, септик.</p></article>
+    <article class="card"><b>15&nbsp;кВт</b><h4>Электричество</h4><p>Договор с Ленэнерго на каждый дом.</p></article>
+    <article class="card"><b>Газ</b><h4>По границе участка</h4><p>Можно завести в дом.</p></article>
+    <article class="card"><b>Забор</b><h4>Участок огорожен</h4><p>У каждого дома уже стоит забор.</p></article>
+  </div></div>
+  <div class="fg"><div class="gh"><h3 class="gt">Посёлок</h3><div class="arr"><button type="button" class="pv" aria-label="Назад">←</button><button type="button" class="nx" aria-label="Дальше">→</button></div></div>
+  <div class="cards" tabindex="0" aria-label="Плюсы посёлка">
+    <article class="card"><b>Асфальт</b><h4>До самого посёлка</h4><p>Ровная дорога в любую погоду.</p></article>
+    <article class="card"><b>КПП</b><h4>Охрана на въезде</h4><p>Посёлок под охраной.</p></article>
+    <article class="card"><b>Один цвет</b><h4>Единые заборы</h4><p>Без пестроты, улицы аккуратные.</p></article>
+    <article class="card"><b>15&nbsp;мин</b><h4>До залива</h4><p>Рядом Рощино и Зеленогорск.</p></article>
+    <article class="card"><b>Курорт</b><h4>Семиозерье</h4><p>Голубые Озёра, Поляны, «Аврора-клуб», рыбалка.</p></article>
+  </div></div>
+</section>
+
+<style>
 .end{padding:clamp(80px,12vw,180px) 20px;text-align:center}
 .end h2{font-size:clamp(30px,10.4vw,170px);font-weight:900;background:url(lake.jpg) center 60%/150% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
 @keyframes pan{from{background-position:0 55%}to{background-position:100% 65%}}
@@ -216,12 +246,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p>Покажем все дома за один приезд. Позвоните и выберите день.</p>
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
-<p class="ver-foot">Версия 12 от 14 декабря, 01:53</p>
+<p class="ver-foot">Версия 13 от 14 декабря, 02:05</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 90px}</style>
 
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lakeOK,waterOK;const lakeDone=new Promise(f=>lakeOK=f),waterReady=new Promise(f=>waterOK=f);
 const dive=$('#dive'),hc=$('#herogl'),lakeEl=$('#lakeFull');
 // Первый экран рисуется видеокартой: фото озера внутри букв «ОЗЕРА», вокруг живая вода
 let W=1,H=1,R=1,ox=0,oy=0,st={p:0,s:1,tx:0},heroOK=false,lakeReady=false,HU={},TT,LT;
@@ -247,7 +278,7 @@ vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;gl_FragColor=vec4(c*a,a);}`
       heroOK=true;
     }}
 }
-const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true;armZoom()}catch(_){heroOK=false;hc.style.display='none'}frame()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame()};li.src='lake.jpg';
+const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame();lakeOK()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame();lakeOK()};li.src='lake.jpg';
 if(!heroOK)hc.style.display='none';
 function layout(){
   W=hc.clientWidth||innerWidth;H=hc.clientHeight||innerHeight;R=Math.min(devicePixelRatio||1,2);
@@ -280,10 +311,12 @@ function frame(){
   const r=dive.getBoundingClientRect();
   if(!heroOK){lakeEl.style.opacity=1;heroText(1)}else lakeEl.style.opacity=0;
   $('#top').classList.toggle('solid',r.bottom<80);
-  if(!still)all('.ghost').forEach(g=>{const c=g.parentNode.getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)g.style.transform=`translateX(${(c.top-innerHeight*.4)*g.dataset.speed-160}px)`});
+  if(!still)all('.ghost').forEach(g=>{const c=g.parentNode.getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)g.style.transform=`translateX(${(c.top-innerHeight*.4)*g.dataset.speed+40}px)`});
   if(still)drawHero(0);
 }
-function armZoom(){clearTimeout(zTimer);if(zt0===null)zTimer=setTimeout(startZoom,1100)}
+function armZoom(){clearTimeout(zTimer);if(zt0===null)zTimer=setTimeout(startZoom,6000)}
+Promise.race([Promise.all([document.fonts.ready,lakeDone,waterReady,new Promise(f=>setTimeout(f,500))]),new Promise(f=>setTimeout(f,8000))])
+  .then(()=>{layout();requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#loader').classList.add('done');armZoom()}))});
 let tick=false;
 addEventListener('scroll',()=>{if(scrollY>8)startZoom();if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
 $('.stage').addEventListener('pointerup',()=>startZoom());
@@ -291,6 +324,17 @@ addEventListener('resize',layout);
 if(!still)(function hloop(ms){const r=dive.getBoundingClientRect();if(r.bottom>0)drawHero(ms/1000);requestAnimationFrame(hloop)})(performance.now());
 layout();document.fonts.load('900 100px Unbounded','ОЗЕРА').then(layout,()=>{});document.fonts.ready.then(layout);
 
+const hdr=$('#top'),bg=$('#burger');
+bg.onclick=()=>{const o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+all('#nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
+all('.fg').forEach(g=>{
+  const c=g.querySelector('.cards'),pv=g.querySelector('.pv'),nx=g.querySelector('.nx'),ar=g.querySelector('.arr');
+  const step=()=>(c.firstElementChild.getBoundingClientRect().width+14);
+  const upd=()=>{const over=c.scrollWidth>c.clientWidth+4;ar.classList.toggle('hide',!over);pv.disabled=c.scrollLeft<4;nx.disabled=c.scrollLeft+c.clientWidth>c.scrollWidth-4};
+  pv.onclick=()=>c.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>c.scrollBy({left:step(),behavior:'smooth'});
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+  c.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+});
 const rows=all('.row'),pics=all('.houses>img');
 rows.forEach((row,i)=>['mouseenter','click','focus'].forEach(e=>row.addEventListener(e,()=>{
   rows.forEach((x,j)=>x.classList.toggle('on',i===j));pics.forEach((x,j)=>x.classList.toggle('on',i===j));
@@ -377,7 +421,7 @@ $('#tune-btn').onclick=()=>{const o=$('#tune').classList.toggle('open');$('#tune
 // Живая вода: медленные переливы зелёного, блики как на дне озера, свет за курсором, круги от нажатия
 (()=>{
 const cv=$('#water'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
-if(!gl)return;
+if(!gl){waterOK();return}
 const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision>0;
 const fs=`precision ${hp?'highp':'mediump'} float;
 uniform vec2 R;uniform float T,S,FL;uniform vec3 C0,C1,C2,C3,CC;uniform vec4 F[3];uniform vec2 M;uniform vec4 P[4];
@@ -412,8 +456,8 @@ void main(){
  gl_FragColor=vec4(col,1.);}`;
 const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
 const v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'),f=sh(gl.FRAGMENT_SHADER,fs);
-if(!v||!f)return;
-const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+if(!v||!f){waterOK();return}
+const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){waterOK();return}
 gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const U={};['R','T','S','M','P','FL','F','C0','C1','C2','C3','CC'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
@@ -455,7 +499,7 @@ function draw(ms){
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform1f(U.S,scrollY/innerHeight*.35);
   gl.uniform2f(U.M,mx*K,(innerHeight-my)*K);gl.uniform4fv(U.P,rip);
   swim(t);gl.uniform4fv(U.F,fv);gl.uniform1f(U.FL,innerWidth<700?.085:.1);
-  gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.drawArrays(gl.TRIANGLES,0,3);if(waterOK){waterOK();waterOK=null}
   if(!still)requestAnimationFrame(draw);
 }
 addEventListener('resize',size);size();
