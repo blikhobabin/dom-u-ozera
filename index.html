@@ -21,7 +21,7 @@ h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;margin:0;line-height:1.1}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
 #water{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -47,7 +47,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px);transition:background .4s}
-.top.solid{background:rgba(10,28,46,.82);backdrop-filter:blur(14px)}
+.top.solid{background:rgba(10,28,46,.94)}
+@media(pointer:fine){.top.solid{background:rgba(10,28,46,.82);backdrop-filter:blur(14px)}.grain{opacity:.09;mix-blend-mode:overlay}}
 .top b{font:700 15px Unbounded,sans-serif}
 .top nav{display:flex;gap:28px;font-size:15px}.top nav a{text-decoration:none}
 .call{background:var(--reed);color:var(--on-reed);transition:background .4s,color .4s;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:40px;white-space:nowrap}
@@ -56,9 +57,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:700px){.dive{height:165vh}}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .lake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
-.drift{animation:drift 24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.14) translateX(-2%)}}
-.mask{position:absolute;inset:0;width:100%;height:100%}
+#lakeFull{will-change:opacity,transform}
+#herogl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:17vh 20px 7vh;pointer-events:none}
 .intro h1{font-weight:300;font-size:clamp(28px,6vw,84px)}
 .intro p{margin:0;max-width:34em}
@@ -73,8 +73,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <a class="call" href="tel:+79046158378">+7 904 615-83-78</a></header>
 <section class="dive" id="dive">
   <div class="stage">
-    <img class="lake drift" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
-    <svg class="mask" id="mask" aria-hidden="true"><defs><clipPath id="cp"><text id="word" text-anchor="middle" dominant-baseline="central" font-family="Unbounded, sans-serif" font-weight="900">ОЗЕРА</text></clipPath></defs><g clip-path="url(#cp)"><image class="drift" href="lake.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></g></svg>
+    <img class="lake" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
+    <canvas id="herogl" aria-hidden="true"></canvas>
     <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> озера</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников. Листайте вниз, к воде.</p></div>
     <div class="arrive" id="arrive"><h2>Два озера<br>в пяти минутах</h2><p>Пешком от дома. Вокруг лес и тишина.</p></div>
   </div>
@@ -221,30 +221,71 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dive=$('#dive'),mask=$('#mask'),word=$('#word');
-let W,H,ox,oy;
+const dive=$('#dive'),hc=$('#herogl'),lakeEl=$('#lakeFull');
+// Первый экран рисуется видеокартой: фото озера внутри букв «ОЗЕРА», вокруг живая вода
+let W=1,H=1,R=1,ox=0,oy=0,st={p:0,s:1,tx:0},heroOK=false,lakeReady=false,HU={},TT,LT;
+const hg=hc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+const tcv=document.createElement('canvas'),tctx=tcv.getContext('2d');
+if(hg){
+  const mk=(ty,src)=>{const s=hg.createShader(ty);hg.shaderSource(s,src);hg.compileShader(s);return hg.getShaderParameter(s,hg.COMPILE_STATUS)?s:null};
+  const hp=hg.getShaderPrecisionFormat(hg.FRAGMENT_SHADER,hg.HIGH_FLOAT).precision>0?'highp':'mediump';
+  const vs=mk(hg.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}');
+  const fsh=mk(hg.FRAGMENT_SHADER,`precision ${hp} float;uniform sampler2D TX,LK;uniform vec2 RS;uniform vec4 Z,LU;
+void main(){vec2 ps=gl_FragCoord.xy;vec2 pt=(ps-Z.xy-vec2(Z.w,0.))/Z.z+Z.xy;vec2 tu=pt/RS;float a=0.;
+if(tu.x>=0.&&tu.y>=0.&&tu.x<=1.&&tu.y<=1.)a=texture2D(TX,tu).a;
+float e=clamp(.9/Z.z,.04,.5);a=smoothstep(.5-e,.5+e,a);
+vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;gl_FragColor=vec4(c*a,a);}`);
+  if(vs&&fsh){const pr=hg.createProgram();hg.attachShader(pr,vs);hg.attachShader(pr,fsh);hg.linkProgram(pr);
+    if(hg.getProgramParameter(pr,hg.LINK_STATUS)){
+      hg.useProgram(pr);hg.bindBuffer(hg.ARRAY_BUFFER,hg.createBuffer());hg.bufferData(hg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),hg.STATIC_DRAW);
+      hg.enableVertexAttribArray(0);hg.vertexAttribPointer(0,2,hg.FLOAT,false,0,0);
+      ['TX','LK','RS','Z','LU'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
+      const nt=u=>{const x=hg.createTexture();hg.activeTexture(hg.TEXTURE0+u);hg.bindTexture(hg.TEXTURE_2D,x);
+        [[hg.TEXTURE_MIN_FILTER,hg.LINEAR],[hg.TEXTURE_MAG_FILTER,hg.LINEAR],[hg.TEXTURE_WRAP_S,hg.CLAMP_TO_EDGE],[hg.TEXTURE_WRAP_T,hg.CLAMP_TO_EDGE]].forEach(([a,b])=>hg.texParameteri(hg.TEXTURE_2D,a,b));return x};
+      TT=nt(0);LT=nt(1);hg.uniform1i(HU.TX,0);hg.uniform1i(HU.LK,1);hg.pixelStorei(hg.UNPACK_FLIP_Y_WEBGL,true);
+      heroOK=true;
+    }}
+}
+const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame()};li.src='lake.jpg';
+if(!heroOK)hc.style.display='none';
 function layout(){
-  W=mask.clientWidth;H=mask.clientHeight;
-  word.setAttribute('x',W/2);word.setAttribute('y',H*.5);word.setAttribute('font-size',100);
-  word.setAttribute('font-size',100*W*.92/word.getComputedTextLength());
-  word.removeAttribute('transform');const b=word.getExtentOfChar(0);ox=b.x+b.width*.15;oy=H*.5;
+  W=hc.clientWidth||innerWidth;H=hc.clientHeight||innerHeight;R=Math.min(devicePixelRatio||1,2);
+  tctx.font='900 100px Unbounded, sans-serif';const fs=100*W*.92/tctx.measureText('ОЗЕРА').width;
+  if(heroOK){hc.width=Math.round(W*R);hc.height=Math.round(H*R);hg.viewport(0,0,hc.width,hc.height)}
+  tcv.width=Math.round(W*R);tcv.height=Math.round(H*R);
+  tctx.font=`900 ${fs*R}px Unbounded, sans-serif`;tctx.textAlign='center';tctx.textBaseline='middle';tctx.fillStyle='#fff';
+  tctx.clearRect(0,0,tcv.width,tcv.height);tctx.fillText('ОЗЕРА',tcv.width/2,tcv.height/2);
+  const tw=tctx.measureText('ОЗЕРА').width/R,cw=tctx.measureText('О').width/R;ox=W/2-tw/2+cw*.15;oy=H*.5;
+  if(heroOK){hg.activeTexture(hg.TEXTURE0);hg.bindTexture(hg.TEXTURE_2D,TT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,tcv)}
   frame();
 }
-function frame(){
-  const r=dive.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  const z=Math.min(1,p/.72),s=Math.pow(70,z*z);
-  const tx=(W/2-ox)*z,ty=0;
-  word.setAttribute('transform',`translate(${ox+tx} ${oy+ty}) scale(${s}) translate(${-ox} ${-oy})`);
-  $('#lakeFull').style.opacity=Math.min(1,Math.max(0,(p-.58)/.16));
-  mask.style.opacity=1-Math.min(1,Math.max(0,(p-.74)/.06));
-  $('#intro').style.opacity=1-Math.min(1,p/.12);
-  $('#arrive').style.opacity=Math.min(1,Math.max(0,(p-.72)/.14));
-  $('#top').classList.toggle('solid',r.bottom<80);
-  if(!still)all('.ghost').forEach(g=>{const c=g.parentNode.getBoundingClientRect();g.style.transform=`translateX(${(c.top-innerHeight*.4)*g.dataset.speed-160}px)`});
+const clamp01=x=>Math.min(1,Math.max(0,x));
+function drawHero(sec){
+  if(!heroOK||!lakeReady)return;
+  const ph=(sec/24)%2,u=ph<1?ph:2-ph,e=u*u*(3-2*u),sc=1.02+.12*e;
+  lakeEl.style.transform=`scale(${sc})`;
+  const ia=li.naturalWidth/li.naturalHeight,sa=W/H,fx=Math.min(1,sa/ia),fy=Math.min(1,ia/sa);
+  hg.uniform2f(HU.RS,hc.width,hc.height);
+  hg.uniform4f(HU.Z,ox*R,(H-oy)*R,st.s,st.tx*R);
+  hg.uniform4f(HU.LU,fx/(sc*hc.width),fy/(sc*hc.height),.5-.5*fx/sc,.5-.5*fy/sc);
+  hg.clearColor(0,0,0,0);hg.clear(hg.COLOR_BUFFER_BIT);hg.drawArrays(hg.TRIANGLES,0,3);
 }
-addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+function frame(){
+  const r=dive.getBoundingClientRect(),p=clamp01(-r.top/(r.height-innerHeight));
+  const z=Math.min(1,p/.72);st={p,s:Math.pow(70,z*z),tx:(W/2-ox)*z};
+  lakeEl.style.opacity=heroOK?clamp01((p-.58)/.16):1;
+  hc.style.opacity=1-clamp01((p-.74)/.06);
+  $('#intro').style.opacity=1-Math.min(1,p/.12);
+  $('#arrive').style.opacity=clamp01((p-.72)/.14);
+  $('#top').classList.toggle('solid',r.bottom<80);
+  if(!still)all('.ghost').forEach(g=>{const c=g.parentNode.getBoundingClientRect();if(c.bottom>0&&c.top<innerHeight)g.style.transform=`translateX(${(c.top-innerHeight*.4)*g.dataset.speed-160}px)`});
+  if(still)drawHero(0);
+}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
 addEventListener('resize',layout);
-layout();document.fonts.ready.then(layout);
+if(!still)(function hloop(ms){const r=dive.getBoundingClientRect();if(r.bottom>0&&st.p<.82)drawHero(ms/1000);requestAnimationFrame(hloop)})(performance.now());
+layout();document.fonts.load('900 100px Unbounded','ОЗЕРА').then(layout,()=>{});document.fonts.ready.then(layout);
 
 const rows=all('.row'),pics=all('.houses>img');
 rows.forEach((row,i)=>['mouseenter','click','focus'].forEach(e=>row.addEventListener(e,()=>{
@@ -398,7 +439,9 @@ const PAL={
 const tgt=()=>PAL[root.dataset.mood]||PAL.blue;let pal=tgt().map(c=>[...c]);let mx=innerWidth*.6,my=innerHeight*.4,tx=mx,ty=my,mouse=false;const rip=new Float32Array(16);let ri=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=true;tx=e.clientX;ty=e.clientY}},{passive:true});
 if(!still)addEventListener('click',e=>{scare={x:e.clientX/innerHeight,y:(innerHeight-e.clientY)/innerHeight,t:performance.now()/1000};rip.set([e.clientX*K,(innerHeight-e.clientY)*K,performance.now()/1000,1],(ri++%4)*4)});
+let lastW=0;
 function draw(ms){
+  if(!still&&ms-lastW<21){requestAnimationFrame(draw);return}lastW=ms;
   const t=ms/1000;
   if(!mouse){tx=innerWidth*(.5+.32*Math.sin(t*.11));ty=innerHeight*(.45+.28*Math.sin(t*.15+1))}
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
