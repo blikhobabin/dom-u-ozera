@@ -69,7 +69,7 @@ section{scroll-margin-top:60px}
 .lake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
 #lakeFull{transition:opacity .4s}
 #herogl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hfb{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);margin:0;text-align:center;font-family:Unbounded,sans-serif;font-weight:900;line-height:1.08;background:url(lake-m.jpg) center 55%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hfb{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);margin:0;text-align:center;font-family:Unbounded,sans-serif;font-weight:900;line-height:1.08;background:url(lake-m.jpg) center 40%/100% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hfb span{display:block;font-size:clamp(40px,12.6vw,150px)}.hfb span+span{font-size:clamp(70px,22vw,262px);margin-top:.12em}
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:17vh 20px 7vh;pointer-events:none}
 .intro h1{font-weight:300;font-size:clamp(28px,6vw,84px)}
@@ -264,7 +264,7 @@ section{scroll-margin-top:60px}
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://yandex.ru/maps/?text=%D0%A3%D1%82%D0%BA%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Маршрут в Яндекс Картах</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
 <div class="toast" id="toast" role="status"></div>
-<p class="ver-foot">Версия 26 от 14 декабря, 10:37</p>
+<p class="ver-foot">Версия 27 от 14 декабря, 10:41</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 28px}</style>
 
 <script>
@@ -273,23 +273,26 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lakeOK,waterOK;const lakeDone=new Promise(f=>lakeOK=f),waterReady=new Promise(f=>waterOK=f);
 const dive=$('#dive'),hc=$('#herogl'),lakeEl=$('#lakeFull');
 // Первый экран рисуется видеокартой: фото озера внутри букв «ОЗЕРА», вокруг живая вода
-let W=1,H=1,R=1,ox=0,oy=0,st={p:0,s:1,tx:0},heroOK=false,lakeReady=false,HU={},TT,LT;
+let W=1,H=1,R=1,ox=0,oy=0,blk={w:1,cy:0},st={p:0,s:1,tx:0},heroOK=false,lakeReady=false,HU={},TT,LT;
 const hg=hc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
 const tcv=document.createElement('canvas'),tctx=tcv.getContext('2d');
 if(hg){
   const mk=(ty,src)=>{const s=hg.createShader(ty);hg.shaderSource(s,src);hg.compileShader(s);return hg.getShaderParameter(s,hg.COMPILE_STATUS)?s:null};
   const hp=hg.getShaderPrecisionFormat(hg.FRAGMENT_SHADER,hg.HIGH_FLOAT).precision>0?'highp':'mediump';
   const vs=mk(hg.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}');
-  const fsh=mk(hg.FRAGMENT_SHADER,`precision ${hp} float;uniform sampler2D TX,LK;uniform vec2 RS;uniform vec4 Z,LU;uniform float FU;
-void main(){vec2 ps=gl_FragCoord.xy;vec2 pt=(ps-Z.xy-vec2(Z.w,0.))/Z.z+Z.xy;vec2 tu=pt/RS;float a=0.;
-if(tu.x>=0.&&tu.y>=0.&&tu.x<=1.&&tu.y<=1.)a=texture2D(TX,tu).a;
+  const fsh=mk(hg.FRAGMENT_SHADER,`precision ${hp} float;uniform sampler2D TX,LK;uniform vec2 RS;uniform vec4 Z,LU;uniform float FU,RM;
+float ta(vec2 u){return (u.x>=0.&&u.y>=0.&&u.x<=1.&&u.y<=1.)?texture2D(TX,u).a:0.;}
+void main(){vec2 ps=gl_FragCoord.xy;vec2 pt=(ps-Z.xy-vec2(Z.w,0.))/Z.z+Z.xy;vec2 tu=pt/RS;float a=ta(tu);
+vec2 o=2.6/RS;float ao=max(max(max(ta(tu+vec2(o.x,0.)),ta(tu-vec2(o.x,0.))),max(ta(tu+vec2(0.,o.y)),ta(tu-vec2(0.,o.y)))),max(max(ta(tu+o),ta(tu-o)),max(ta(tu+vec2(o.x,-o.y)),ta(tu+vec2(-o.x,o.y)))));
+float rim=clamp(ao-a,0.,1.)*RM;
 float e=clamp(.9/Z.z,.04,.5);a=smoothstep(.5-e,.5+e,a);a=max(a,FU)*mix(1.,smoothstep(0.,RS.y*.24,ps.y),FU);
-vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;gl_FragColor=vec4(c*a,a);}`);
+vec3 c=texture2D(LK,clamp(ps*LU.xy+LU.zw,0.,1.)).rgb;c=mix(c,c*1.18+.07,RM);
+vec3 col=c*a+vec3(.78,.92,1.)*rim*.75;gl_FragColor=vec4(col,max(a,rim*.75));}`);
   if(vs&&fsh){const pr=hg.createProgram();hg.attachShader(pr,vs);hg.attachShader(pr,fsh);hg.linkProgram(pr);
     if(hg.getProgramParameter(pr,hg.LINK_STATUS)){
       hg.useProgram(pr);hg.bindBuffer(hg.ARRAY_BUFFER,hg.createBuffer());hg.bufferData(hg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),hg.STATIC_DRAW);
       hg.enableVertexAttribArray(0);hg.vertexAttribPointer(0,2,hg.FLOAT,false,0,0);
-      ['TX','LK','RS','Z','LU','FU'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
+      ['TX','LK','RS','Z','LU','FU','RM'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
       const nt=u=>{const x=hg.createTexture();hg.activeTexture(hg.TEXTURE0+u);hg.bindTexture(hg.TEXTURE_2D,x);
         [[hg.TEXTURE_MIN_FILTER,hg.LINEAR],[hg.TEXTURE_MAG_FILTER,hg.LINEAR],[hg.TEXTURE_WRAP_S,hg.CLAMP_TO_EDGE],[hg.TEXTURE_WRAP_T,hg.CLAMP_TO_EDGE]].forEach(([a,b])=>hg.texParameteri(hg.TEXTURE_2D,a,b));return x};
       TT=nt(0);LT=nt(1);hg.uniform1i(HU.TX,0);hg.uniform1i(HU.LK,1);hg.pixelStorei(hg.UNPACK_FLIP_Y_WEBGL,true);
@@ -305,7 +308,7 @@ function layout(){
   const L1='ГОЛУБЫХ',L2='ОЗЁР',maxW=W*(W>900?.74:.9),F='900 100px Unbounded, sans-serif';
   tctx.font=F;let f1=100*maxW/tctx.measureText(L1).width,f2=100*maxW/tctx.measureText(L2).width;
   let tot=f1*.78+f2*.34+f2*.78;const maxH=H*(W>900?.44:.4);if(tot>maxH){const k=maxH/tot;f1*=k;f2*=k;tot=maxH}
-  const top=H*(W>900?.57:.42)-tot/2,y1=top+f1*.39,y2=top+f1*.78+f2*.34+f2*.39;
+  const top=H*(W>900?.57:.42)-tot/2,y1=top+f1*.39,y2=top+f1*.78+f2*.34+f2*.39;blk={w:maxW*1.04,cy:top+tot*.5};
   if(heroOK){hc.width=Math.round(W*R);hc.height=Math.round(H*R);hg.viewport(0,0,hc.width,hc.height)}
   tcv.width=Math.round(W*R);tcv.height=Math.round(H*R);
   tctx.clearRect(0,0,tcv.width,tcv.height);tctx.textAlign='center';tctx.textBaseline='middle';tctx.fillStyle='#fff';
@@ -323,7 +326,11 @@ function drawHero(sec){
   const z=heroZ(sec);st={p:z,s:Math.pow(70,z*z),tx:(W/2-ox)*z};heroText(z);
   hg.uniform2f(HU.RS,hc.width,hc.height);hg.uniform1f(HU.FU,clamp01((z-.72)/.26));
   hg.uniform4f(HU.Z,ox*R,(H-oy)*R,st.s,st.tx*R);
-  hg.uniform4f(HU.LU,fx/(sc*hc.width),fy/(sc*hc.height),.5-.5*fx/sc,.5-.5*fy/sc);
+  // в буквах — вся панорама по ширине надписи (небо в «ГОЛУБЫХ», лес и вода в «ОЗЁР»); к концу погружения — обычный кадр на весь экран
+  const cv=[fx/(sc*hc.width),fy/(sc*hc.height),.5-.5*fx/sc,.5-.5*fy/sc];
+  const iw=blk.w,ih=iw/ia,yt=blk.cy-ih*.46,ft=[1/(iw*R),1/(ih*R),-(W/2-iw/2)/iw,1-(H-yt)/ih];
+  const zz=st.p,m=zz<.7?Math.pow(zz/.7,1.6):1,L=ft.map((v,i)=>v+(cv[i]-v)*m);
+  hg.uniform4f(HU.LU,L[0],L[1],L[2],L[3]);hg.uniform1f(HU.RM,clamp01(1-zz/.3));
   hg.clearColor(0,0,0,0);hg.clear(hg.COLOR_BUFFER_BIT);hg.drawArrays(hg.TRIANGLES,0,3);
 }
 // погружение в букву «О» идёт само по времени: через секунду после загрузки, по касанию или при первой прокрутке
