@@ -81,7 +81,7 @@ section{scroll-margin-top:60px}
   <div class="stage">
     <img class="lake" id="lakeFull" src="lake.jpg" alt="Озеро с камышами и сосновым берегом">
     <canvas id="herogl" aria-hidden="true"></canvas>
-    <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> озера</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников.</p></div>
+    <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> голубых озёр</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников.</p></div>
     <div class="arrive" id="arrive"><h2>Два озера<br>в пяти минутах</h2><p>Пешком от дома. Вокруг лес и тишина.</p></div>
   </div>
 </section>
@@ -255,7 +255,7 @@ section{scroll-margin-top:60px}
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://yandex.ru/maps/?text=%D0%A3%D1%82%D0%BA%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Маршрут в Яндекс Картах</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
 <div class="toast" id="toast" role="status"></div>
-<p class="ver-foot">Версия 20 от 14 декабря, 10:18</p>
+<p class="ver-foot">Версия 21 от 14 декабря, 10:21</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 28px}</style>
 
 <script>
@@ -291,12 +291,17 @@ const li=new Image();li.onload=()=>{if(!heroOK)return;try{hg.activeTexture(hg.TE
 if(!heroOK)hc.style.display='none';
 function layout(){
   W=hc.clientWidth||innerWidth;H=hc.clientHeight||innerHeight;R=Math.min(devicePixelRatio||1,2);
-  tctx.font='900 100px Unbounded, sans-serif';const fs=100*W*.92/tctx.measureText('ОЗЕРА').width;
+  // «ГОЛУБЫХ» и «ОЗЁР» двумя строками одной ширины; погружение идёт в букву «О» второй строки
+  const L1='ГОЛУБЫХ',L2='ОЗЁР',maxW=W*(W>900?.74:.9),F='900 100px Unbounded, sans-serif';
+  tctx.font=F;let f1=100*maxW/tctx.measureText(L1).width,f2=100*maxW/tctx.measureText(L2).width;
+  let tot=f1*.78+f2*.2+f2*.78;const maxH=H*(W>900?.44:.4);if(tot>maxH){const k=maxH/tot;f1*=k;f2*=k;tot=maxH}
+  const top=H*(W>900?.57:.42)-tot/2,y1=top+f1*.39,y2=top+f1*.78+f2*.2+f2*.39;
   if(heroOK){hc.width=Math.round(W*R);hc.height=Math.round(H*R);hg.viewport(0,0,hc.width,hc.height)}
   tcv.width=Math.round(W*R);tcv.height=Math.round(H*R);
-  tctx.font=`900 ${fs*R}px Unbounded, sans-serif`;tctx.textAlign='center';tctx.textBaseline='middle';tctx.fillStyle='#fff';
-  tctx.clearRect(0,0,tcv.width,tcv.height);tctx.fillText('ОЗЕРА',tcv.width/2,tcv.height/2);
-  const tw=tctx.measureText('ОЗЕРА').width/R,cw=tctx.measureText('О').width/R;ox=W/2-tw/2+cw*.15;oy=H*.5;
+  tctx.clearRect(0,0,tcv.width,tcv.height);tctx.textAlign='center';tctx.textBaseline='middle';tctx.fillStyle='#fff';
+  tctx.font=`900 ${f1*R}px Unbounded, sans-serif`;tctx.fillText(L1,tcv.width/2,y1*R);
+  tctx.font=`900 ${f2*R}px Unbounded, sans-serif`;tctx.fillText(L2,tcv.width/2,y2*R);
+  const tw=tctx.measureText(L2).width/R,cw=tctx.measureText('О').width/R;ox=W/2-tw/2+cw*.15;oy=y2;
   if(heroOK){hg.activeTexture(hg.TEXTURE0);hg.bindTexture(hg.TEXTURE_2D,TT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,tcv)}
   frame();
 }
