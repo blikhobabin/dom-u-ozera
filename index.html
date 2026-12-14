@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="lake-m.jpg?v=29" media="(max-width:700px)"><link rel="preload" as="image" href="lake.jpg?v=29" media="(min-width:701px)">
+<link rel="preload" as="image" href="lake-m.jpg?v=30" media="(max-width:700px)"><link rel="preload" as="image" href="lake.jpg?v=30" media="(min-width:701px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700;900&family=Onest:wght@400;500;600&display=swap">
 <style>
 :root{--pine:#0a1c2e;--moss:#1b4a6e;--reed:#a9dcf5;--hi:#a9dcf5;--on-reed:#06182a;--sel:#06182a;--birch:#eef2f5;--paper:#eff2f3}
@@ -69,7 +69,7 @@ section{scroll-margin-top:60px}
 .lake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
 #lakeFull{transition:opacity .4s}
 #herogl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hfb{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);margin:0;text-align:center;font-family:Unbounded,sans-serif;font-weight:900;line-height:1.08;background:url(lake-m.jpg?v=29) center 40%/100% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hfb{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);margin:0;text-align:center;font-family:Unbounded,sans-serif;font-weight:900;line-height:1.08;background:url(lake-m.jpg?v=30) center 40%/100% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hfb span{display:block;font-size:clamp(40px,12.6vw,150px)}.hfb span+span{font-size:clamp(70px,22vw,262px);margin-top:.12em}
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:17vh 20px 7vh;pointer-events:none}
 .intro h1{font-weight:300;font-size:clamp(28px,6vw,84px)}
@@ -86,7 +86,7 @@ section{scroll-margin-top:60px}
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button></header>
 <section class="dive" id="dive">
   <div class="stage">
-    <img class="lake" id="lakeFull" src="lake.jpg?v=29" alt="Озеро с камышами и сосновым берегом">
+    <img class="lake" id="lakeFull" src="lake.jpg?v=30" alt="Озеро с камышами и сосновым берегом">
     <canvas id="herogl" aria-hidden="true"></canvas>
     <p class="hfb" id="hfb" aria-hidden="true"><span>ГОЛУБЫХ</span><span>ОЗЁР</span></p>
     <div class="intro" id="intro"><h1>Ваш дом у<span class="sr"> голубых озёр</span></h1><p>Готовые дома и участки в посёлке «Приозёрье» у Уткино, от собственников.</p></div>
@@ -174,11 +174,11 @@ section{scroll-margin-top:60px}
 <section class="houses" id="houses">
   <div class="h-head"><div><h2>Пять домов<br>ждут хозяев</h2><p>Номер на карточке совпадает с номером участка на генплане.</p></div><div class="arr"><button type="button" class="pv" aria-label="Назад">←</button><button type="button" class="nx" aria-label="Дальше">→</button></div></div>
   <div class="hcards" tabindex="0" aria-label="Дома в продаже">
-    <article class="hc" id="h-104"><img loading="lazy" decoding="async" src="yard.jpg?v=29" alt="Дом с террасой и участком"><span class="no">104</span><div class="pr">14,3 млн ₽</div><p class="sp">100 м², 3 спальни, 2 санузла. Кухня и техника в цене.</p><div class="hacts"><button type="button" class="onmap" data-n="104">На генплане</button><a class="call more" href="#" data-n="104">Подробнее</a></div></article>
-    <article class="hc" id="h-121"><img loading="lazy" decoding="async" src="front.jpg?v=29" alt="Фасад дома с крыльцом"><span class="no">121</span><div class="pr">12 млн ₽</div><p class="sp">Готовый дом на участке 5,54 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="121">На генплане</button><a class="call more" href="#" data-n="121">Подробнее</a></div></article>
-    <article class="hc" id="h-71"><img loading="lazy" decoding="async" src="side.jpg?v=29" alt="Дом с террасой"><span class="no">71</span><div class="pr">11 млн ₽</div><p class="sp">84 м², 2 спальни, большая терраса, газ в доме.</p><div class="hacts"><button type="button" class="onmap" data-n="71">На генплане</button><a class="call more" href="#" data-n="71">Подробнее</a></div></article>
-    <article class="hc" id="h-72"><img loading="lazy" decoding="async" src="living.jpg?v=29" alt="Гостиная с большими окнами"><span class="no">72</span><div class="pr">10,5 млн ₽</div><p class="sp">Готовый дом на участке 5,00 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="72">На генплане</button><a class="call more" href="#" data-n="72">Подробнее</a></div></article>
-    <article class="hc" id="h-73"><img loading="lazy" decoding="async" src="room.jpg?v=29" alt="Кухня-гостиная"><span class="no">73</span><div class="pr">10,5 млн ₽</div><p class="sp">Готовый дом на участке 5,00 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="73">На генплане</button><a class="call more" href="#" data-n="73">Подробнее</a></div></article>
+    <article class="hc" id="h-104"><img loading="lazy" decoding="async" src="yard.jpg?v=30" alt="Дом с террасой и участком"><span class="no">104</span><div class="pr">14,3 млн ₽</div><p class="sp">100 м², 3 спальни, 2 санузла. Кухня и техника в цене.</p><div class="hacts"><button type="button" class="onmap" data-n="104">На генплане</button><a class="call more" href="#" data-n="104">Подробнее</a></div></article>
+    <article class="hc" id="h-121"><img loading="lazy" decoding="async" src="front.jpg?v=30" alt="Фасад дома с крыльцом"><span class="no">121</span><div class="pr">12 млн ₽</div><p class="sp">Готовый дом на участке 5,54 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="121">На генплане</button><a class="call more" href="#" data-n="121">Подробнее</a></div></article>
+    <article class="hc" id="h-71"><img loading="lazy" decoding="async" src="side.jpg?v=30" alt="Дом с террасой"><span class="no">71</span><div class="pr">11 млн ₽</div><p class="sp">84 м², 2 спальни, большая терраса, газ в доме.</p><div class="hacts"><button type="button" class="onmap" data-n="71">На генплане</button><a class="call more" href="#" data-n="71">Подробнее</a></div></article>
+    <article class="hc" id="h-72"><img loading="lazy" decoding="async" src="living.jpg?v=30" alt="Гостиная с большими окнами"><span class="no">72</span><div class="pr">10,5 млн ₽</div><p class="sp">Готовый дом на участке 5,00 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="72">На генплане</button><a class="call more" href="#" data-n="72">Подробнее</a></div></article>
+    <article class="hc" id="h-73"><img loading="lazy" decoding="async" src="room.jpg?v=30" alt="Кухня-гостиная"><span class="no">73</span><div class="pr">10,5 млн ₽</div><p class="sp">Готовый дом на участке 5,00 сотки.</p><div class="hacts"><button type="button" class="onmap" data-n="73">На генплане</button><a class="call more" href="#" data-n="73">Подробнее</a></div></article>
   </div>
   <p class="fine2">Фото пока общие для наших домов. К каждому дому привяжем его собственные.</p>
 </section>
@@ -225,8 +225,8 @@ section{scroll-margin-top:60px}
 
 <style>
 .end{padding:clamp(80px,12vw,180px) 20px;text-align:center}
-.end h2{font-size:clamp(30px,10.4vw,170px);font-weight:900;background:url(lake-m.jpg?v=29) center 60%/150% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
-@media(min-width:701px){.end h2{background-image:url(lake.jpg?v=29)}}
+.end h2{font-size:clamp(30px,10.4vw,170px);font-weight:900;background:url(lake-m.jpg?v=30) center 60%/150% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
+@media(min-width:701px){.end h2{background-image:url(lake.jpg?v=30)}}
 @media(pointer:coarse){.end h2{animation:none!important}}
 @keyframes pan{from{background-position:0 55%}to{background-position:100% 65%}}
 .end p{max-width:34em;margin:28px auto}.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
@@ -255,7 +255,7 @@ section{scroll-margin-top:60px}
     </ul>
     <p class="draft">Черновик текста. Дополним вашими словами.</p>
   </div>
-  <figure><img src="side.jpg?v=29" alt="Один из наших домов с террасой" loading="lazy"></figure>
+  <figure><img src="side.jpg?v=30" alt="Один из наших домов с террасой" loading="lazy"></figure>
 </section>
 
 <section class="end" id="contacts">
@@ -264,7 +264,7 @@ section{scroll-margin-top:60px}
   <div class="acts"><a class="call" href="tel:+79046158378">+7 904 615-83-78</a><a class="avito" href="https://yandex.ru/maps/?text=%D0%A3%D1%82%D0%BA%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Маршрут в Яндекс Картах</a><a class="avito" href="https://www.avito.ru/" target="_blank" rel="noopener">Все объявления на Авито</a></div>
 </section>
 <div class="toast" id="toast" role="status"></div>
-<p class="ver-foot">Версия 29 от 14 декабря, 10:44</p>
+<p class="ver-foot">Версия 30 от 14 декабря, 10:48</p>
 <style>.ver-foot{text-align:center;font-size:12px;opacity:.45;margin:0;padding:0 0 28px}</style>
 
 <script>
@@ -298,7 +298,7 @@ gl_FragColor=vec4(c*a,a);}`);
       heroOK=true;
     }}
 }
-const li=new Image();li.onload=()=>{if(!heroOK){lakeOK();return}try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame();lakeOK()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame();lakeOK()};li.src=innerWidth<=700?'lake-m.jpg?v=29':'lake.jpg?v=29';
+const li=new Image();li.onload=()=>{if(!heroOK){lakeOK();return}try{hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,LT);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,li);lakeReady=true}catch(_){heroOK=false;hc.style.display='none'}frame();lakeOK()};li.onerror=()=>{heroOK=false;hc.style.display='none';frame();lakeOK()};li.src=innerWidth<=700?'lake-m.jpg?v=30':'lake.jpg?v=30';
 if(!heroOK)hc.style.display='none';
 hc.addEventListener('webglcontextlost',e=>{e.preventDefault();heroOK=false;hc.style.display='none';frame()});
 function layout(){
@@ -327,7 +327,8 @@ function drawHero(sec){
   hg.uniform4f(HU.Z,ox*R,(H-oy)*R,st.s,st.tx*R);
   // в буквах — вся панорама по ширине надписи (небо в «ГОЛУБЫХ», лес и вода в «ОЗЁР»); к концу погружения — обычный кадр на весь экран
   const cv=[fx/(sc*hc.width),fy/(sc*hc.height),.5-.5*fx/sc,.5-.5*fy/sc];
-  const iw=blk.w,ih=iw/ia,yt=blk.cy-ih*.46,ft=[1/(iw*R),1/(ih*R),-(W/2-iw/2)/iw,1-(H-yt)/ih];
+  // надпись берёт правые 70% панорамы: в «О» попадает вода и чуть-чуть берега, а не сплошной лес
+  const iw=blk.w/.7,ih=iw/ia,xl=W/2-blk.w/2-iw*.3,yt=blk.cy-ih*.5,ft=[1/(iw*R),1/(ih*R),-xl/iw,1-(H-yt)/ih];
   const zz=st.p,m=zz<.7?Math.pow(zz/.7,1.6):1,L=ft.map((v,i)=>v+(cv[i]-v)*m);
   hg.uniform4f(HU.LU,L[0],L[1],L[2],L[3]);hg.uniform1f(HU.RM,clamp01(1-zz/.3));
   hg.clearColor(0,0,0,0);hg.clear(hg.COLOR_BUFFER_BIT);hg.drawArrays(hg.TRIANGLES,0,3);
@@ -422,7 +423,7 @@ const photo={104:'yard',121:'front',71:'side',72:'living',73:'room'};
 $('#i-more').onclick=e=>{e.preventDefault();soon()};
 function pick(n){
   const p=plots.find(q=>q.n===n);selN=n;const ph=photo[n],im=$('#i-img');
-  im.style.display=ph?'block':'none';if(ph){im.src=ph+'.jpg?v=29';im.alt='Дом на участке '+n;im.onload=()=>place()}info.classList.toggle('photo',!!ph);
+  im.style.display=ph?'block':'none';if(ph){im.src=ph+'.jpg?v=30';im.alt='Дом на участке '+n;im.onload=()=>place()}info.classList.toggle('photo',!!ph);
   $('#i-more').style.display=p.s==='house'?'block':'none';$('#i-tel').style.display=p.s==='land'?'block':'none';
   $('#i-n').textContent=n;$('#i-kind').textContent=kind[p.s];$('#i-a').textContent=p.a+' сот.';
   $('#i-p').textContent=p.s==='sold'?'Продан':(price[n]||'по запросу');
